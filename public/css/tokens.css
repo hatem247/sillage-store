@@ -1,0 +1,63 @@
+/* Each perfume brings its own world of colour (--world, --world-ink, --liquid). Everything between them is plain paper and ink. */
+@property --world { syntax: "<color>"; inherits: true; initial-value: #d1d1d1; }
+@property --world-ink { syntax: "<color>"; inherits: true; initial-value: #161616; }
+[style*="--day:"] { --world: var(--day); --world-ink: var(--day-ink); --on-world-ink: #fff; }
+[data-theme="dark"] [style*="--day:"] { --world: var(--night); --world-ink: var(--night-ink); --on-world-ink: var(--night); }
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f5f3f6;
+  --ink: #120e14;
+  --ink-soft: #5c5560;
+  --line: #ddd8df;
+  --line-strong: #857d8a;
+  --hover: #ece8ee;
+  --bad: #a3262e;
+  --good: #1c6545;
+  --warn: #7c4d00;
+  --glass: #ffffff;
+  --cap: #120e14;
+  --scrim: rgb(18 14 20 / .5);
+
+  --display: "Bodoni Moda", "Bodoni fallback", Didot, Georgia, serif;
+  --text: "Readex Pro", "Readex fallback", system-ui, sans-serif;
+  --size-s: .8125rem;
+  --size-m: .9375rem;
+  --size-l: 1.125rem;
+  --size-xl: 1.625rem;
+  --size-2xl: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --size-3xl: clamp(3rem, 1.8rem + 5vw, 6.5rem);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --radius: 10px;
+  --control: 44px;
+
+  --fast: 140ms;
+  --base: 200ms;
+  --slow: 280ms;
+  --out: cubic-bezier(.2, .7, .2, 1);
+  --in: cubic-bezier(.5, 0, .8, .4);
+  --both: cubic-bezier(.5, 0, .2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #120e14;
+  --surface: #1e1922;
+  --ink: #f4f1f6;
+  --ink-soft: #b1a8b7;
+  --line: #37303d;
+  --line-strong: #857b8d;
+  --hover: #2a2430;
+  --bad: #ff9d98;
+  --good: #7fd1a8;
+  --warn: #f0be6b;
+  --glass: #d9d3de;
+  --cap: #a49bab;
+  --scrim: rgb(0 0 0 / .6);
+}
+
+/* Fallbacks sized to match the web fonts, so text doesn't jump when they arrive. */
+@font-face { font-family: "Bodoni fallback"; src: local("Georgia"); size-adjust: 97%; }
+@font-face { font-family: "Readex fallback"; src: local("Segoe UI"), local("Arial"); size-adjust: 108%; }

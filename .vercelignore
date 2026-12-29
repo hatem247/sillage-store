@@ -1,0 +1,9 @@
+.claude
+.git
+data
+test
+README.md
+*.html
+!public/index.html
+.env*
+dist

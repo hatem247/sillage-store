@@ -1,0 +1,25 @@
+{
+  "name": "sillage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sillage perfume store: storefront, orders and admin.",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch-path=server server/index.js",
+    "test": "node --test --test-timeout=30000 \"test/*.test.js\"",
+    "vendor": "esbuild scripts/three-entry.js --bundle --minify --format=esm --outfile=public/js/vendor/three.js",
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "three": "^0.188.0"
+  }
+}
