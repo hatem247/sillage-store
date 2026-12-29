@@ -22,6 +22,9 @@ const adminNav = [
   ['/admin/discounts', 'Discounts', 'tag'], ['/admin/account', 'Password', 'lock'],
 ];
 const admin = name => async (...args) => (await import(`./views/admin/${name}.js`)).default(...args);
+const mountShopFooter = () => {
+  foot.innerHTML = html`<div class="wrap"><div class="foot-row"><p>Order online, pay in cash when it arrives.</p><nav aria-label="Footer"><a href="/">Perfumes</a><a href="/orders">My orders</a><a href="/admin">Admin dashboard</a></nav></div><p class="foot-word" aria-hidden="true">Sillage</p></div>`;
+};
 const routes = [
   [/^\/$/, shopView],
   [/^\/perfume\/([^/]+)$/, productView],
@@ -39,7 +42,7 @@ const routes = [
 const areas = {
   shop: () => {
     chrome.innerHTML = shopBar;
-    foot.innerHTML = html`<div class="wrap"><div class="foot-row"><p>Order online, pay in cash when it arrives.</p><nav aria-label="Footer"><a href="/">Perfumes</a><a href="/orders">My orders</a><a href="/admin">Admin dashboard</a></nav></div><p class="foot-word" aria-hidden="true">Sillage</p></div>`;
+    mountShopFooter();
   },
   admin: () => {
     chrome.innerHTML = html`<div class="side"><a class="logo" href="/admin">Sillage</a>
@@ -70,7 +73,10 @@ function markCurrent(path) {
 }
 
 function setArea(area) {
-  if (document.body.dataset.area === area) return;
+  if (document.body.dataset.area === area) {
+    if (area === 'shop' && !foot.hasChildNodes()) mountShopFooter();
+    return;
+  }
   document.body.dataset.area = area;
   tracker?.stop();
   areas[area]();
