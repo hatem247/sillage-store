@@ -213,6 +213,12 @@ body[data-area="shop"] main { flex: 1; }
   .buy-row { flex-wrap: wrap; }
   .buy-row .btn { order: 3; flex-basis: 100%; }
 }
+@media (max-width: 360px) {
+  .tile-foot { gap: var(--s2); }
+  .tile-foot > p { flex: 1 1 auto; min-width: max-content; font-size: var(--size-m); }
+  .tile-actions { flex: none; gap: 0; }
+  .tile-actions .btn { min-width: 0; padding-inline: 10px; font-size: var(--size-s); white-space: nowrap; }
+}
 @media (max-width: 370px) { .product-text .back { left: 8px; font-size: var(--size-s); } }
 @media (max-width: 340px) {
   .bar { gap: 4px; }
