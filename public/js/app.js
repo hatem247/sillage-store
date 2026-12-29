@@ -39,7 +39,7 @@ const routes = [
 const areas = {
   shop: () => {
     chrome.innerHTML = shopBar;
-    foot.innerHTML = html`<div class="wrap"><div class="foot-row"><p>Order online, pay in cash when it arrives.</p><nav aria-label="Footer"><a href="/">Perfumes</a><a href="/orders">My orders</a><a href="/admin">Store admin</a></nav></div><p class="foot-word" aria-hidden="true">Sillage</p></div>`;
+    foot.innerHTML = html`<div class="wrap"><div class="foot-row"><p>Order online, pay in cash when it arrives.</p><nav aria-label="Footer"><a href="/">Perfumes</a><a href="/orders">My orders</a><a href="/admin">Admin dashboard</a></nav></div><p class="foot-word" aria-hidden="true">Sillage</p></div>`;
   },
   admin: () => {
     chrome.innerHTML = html`<div class="side"><a class="logo" href="/admin">Sillage</a>
